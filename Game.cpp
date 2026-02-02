@@ -19,22 +19,15 @@ void Game::initVars() {
 }
 void Game::initWindow() {
     this->videoMode = sf::VideoMode({800, 600});
-        // Vector2u & Vector2f is just what SFML "3" requires when using number pairs.
-        // Just pretend it only says "sf::setPosition(50, 50)" for clarity when you read it
-
-        // nvm you can just use {x, y} instead rip
-
     this->window = new sf::RenderWindow(this->videoMode, "Snorke");
     this->window->setFramerateLimit(60);
 }
-//de/constructor stuffs
+//constructor stuffs
 Game::Game() {
-    // initialization
     this->initVars();
     this->initWindow();
     this->room = startRoom;
 
-    // sprite loading
     if (!texture.loadFromFile("sawSheet.png")){
         std::cerr << "Failed to load";
     }
@@ -42,7 +35,6 @@ Game::Game() {
     sprite = new sf::Sprite(texture, rectSourceSprite);
     sprite->setPosition({300.f, 300.f});
 
-    // shape loading
     this->finalDoor.setPosition({0.f, 0.f});
     this->finalDoor.setSize({800.f, 20.f});
     this->finalDoor.setFillColor(sf::Color::Yellow);
@@ -67,7 +59,6 @@ Game::Game() {
         this->coinCheck.push_back(true);
     }
 
-    // font stuff
     if (!gameFont.openFromFile("DFPOCOC.TTF")) {
         std::cerr << "Failed to load";
     }
@@ -76,18 +67,15 @@ Game::Game() {
     winText = new sf::Text(gameFont);
     timerTxt = new sf::Text(gameFont);
 
-    // game over text stuff
     gameOverText->setString(" Y O U    D I E D ");
     gameOverText->setCharacterSize(64);
     gameOverText->setFillColor(sf::Color::Red);
     gameOverText->setPosition({150.f, 300.f});
 
-    // score text stuff
     scoreText->setCharacterSize(24);
     scoreText->setFillColor(sf::Color::White);
     scoreText->setPosition({680.f, 10.f});
 
-    // win text
     winText->setString(" V I C T O R Y   A C H I E V E D ");
     winText->setCharacterSize(48);
     winText->setFillColor({255, 189, 0});
@@ -100,7 +88,7 @@ Game::Game() {
 }
 Game::~Game() {
     delete this->window;
-    delete sprite;  // blud almost caused a memory leak by not adding this (actually more memory usage means more brain power = better -charlie)
+    delete sprite; 
     delete gameOverText;
     delete scoreText;
     delete winText;
@@ -111,7 +99,6 @@ Game::~Game() {
 
 //checks if window is open/running
 bool Game::running() {
-    //return this->window->isOpen();
     imageGeneratorLive();
     return this->window->isOpen();
 }
@@ -135,7 +122,6 @@ void Game::pollEvents() {
 
 void Game::update() {
     // coordinate bounds for each thing on screen
-    //          after making my own room, this stuff is pretty useless but oh well
 
     sf::FloatRect snakeBounds = this->snorke.getSnorkeBounds();
     sf::FloatRect spriteBounds = this->sprite->getGlobalBounds();
@@ -154,7 +140,6 @@ void Game::update() {
         return;
     }
 
-    // move snake
     this->snorke.update(this->window);
 
     // MOVE THE BUZZSAW AROUDN & check if it hits you
@@ -317,9 +302,7 @@ void Game::update() {
 // renders game stuff
 void Game::render() {
 
-    this->window->clear(); // clears screen (no it doesnt DT clearing the screen is a myth)
-                            // shhh don't let them know that Charlemagne
-                            //its in my head DT make it stop!!!
+    this->window->clear();
     switch (this->room) {
 
         case startRoom: {

@@ -35,12 +35,12 @@ private:
     std::vector<sf::CircleShape> coins;
     std::vector<bool> coinCheck;
 
-    // text stuff, make sure to DELETE IN DECONSTRUCTOR CHARLIE
+    // text stuff
     sf::Font gameFont;
     sf::Text* gameOverText;
     sf::Text* scoreText;
     sf::Text* winText;
-    sf::Text* timerTxt; //DT no "text" we must "txt" !!!
+    sf::Text* timerTxt; 
 
     bool gameOver;
     bool allCoinsCollected;
